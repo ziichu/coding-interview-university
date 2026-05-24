@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stock Reddit Mention Agent</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>📈 Stock Reddit Monitor</h1>
+      <div class="controls">
+        <label>Window:
+          <select id="windowSelect">
+            <option value="1">1 hour</option>
+            <option value="6">6 hours</option>
+            <option value="24" selected>24 hours</option>
+            <option value="72">3 days</option>
+            <option value="168">7 days</option>
+          </select>
+        </label>
+        <span class="status-dot" id="statusDot" title="Disconnected"></span>
+        <span id="statusLabel">Connecting…</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Stats bar -->
+    <section class="stats-bar">
+      <div class="stat-card">
+        <span class="stat-value" id="totalMentions">—</span>
+        <span class="stat-label">Total mentions</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value" id="topTicker">—</span>
+        <span class="stat-label">Most mentioned</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value" id="uniqueTickers">—</span>
+        <span class="stat-label">Unique tickers</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value" id="liveCount">0</span>
+        <span class="stat-label">Live this session</span>
+      </div>
+    </section>
+
+    <div class="grid">
+      <!-- Leaderboard -->
+      <section class="card leaderboard">
+        <h2>Leaderboard</h2>
+        <div id="leaderboard" class="leaderboard-list">
+          <p class="empty">Waiting for data…</p>
+        </div>
+      </section>
+
+      <!-- Live feed -->
+      <section class="card feed">
+        <h2>Live Mentions <span class="badge" id="feedBadge">0</span></h2>
+        <div id="feed" class="feed-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
